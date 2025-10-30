@@ -1,0 +1,12 @@
+  CREATE OR REPLACE FORCE EDITIONABLE VIEW "SLT_SKU_YEARWISE_COST_V" ("PART_NUMBER", "YEAR_1", "YEAR_3", "YEAR_5") AS 
+  (
+SELECT
+    PART_NUMBER,
+    MAX(CASE WHEN Term = '1 Year' THEN Price END) AS year_1,
+    MAX(CASE WHEN Term = '3 Year' THEN Price END) AS year_3,
+    MAX(CASE WHEN Term = '5 Year' THEN Price END) AS year_5
+FROM
+    slt_cloud_pricing
+GROUP BY
+    PART_NUMBER
+);

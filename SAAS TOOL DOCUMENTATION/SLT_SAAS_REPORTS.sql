@@ -1,0 +1,25 @@
+  CREATE TABLE "SLT_SAAS_REPORTS" 
+   (	"ID" NUMBER, 
+	"REPORT_NAME" VARCHAR2(255), 
+	"REPORT_BLOB" BLOB, 
+	"CREATED_DATE" TIMESTAMP (9) WITH TIME ZONE, 
+	"MODIFIED_DATE" TIMESTAMP (9) WITH TIME ZONE, 
+	"REPORT_QUERY" CLOB, 
+	 CONSTRAINT "SLT_SAAS_REPORTS_PK" PRIMARY KEY ("ID")
+  USING INDEX  ENABLE
+   ) ;
+
+  CREATE OR REPLACE EDITIONABLE TRIGGER "SLT_SAAS_REPORTS_T" 
+before
+insert or update or delete on "SLT_SAAS_REPORTS"
+for each row
+begin
+    if inserting then
+        :new.ID            := SLT_SAAS_REPORTS_SEQ.nextval;
+        :new.CREATED_DATE  := SYSTIMESTAMP;
+    elsif updating then
+        :new.MODIFIED_DATE := SYSTIMESTAMP;
+    end if;
+end;
+/
+ALTER TRIGGER "SLT_SAAS_REPORTS_T" ENABLE;

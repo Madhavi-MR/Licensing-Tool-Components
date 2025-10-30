@@ -1,0 +1,32 @@
+  CREATE TABLE "SLT_TERMINATED_USERS" 
+   (	"ID" NUMBER, 
+	"USERLOGIN" VARCHAR2(255), 
+	"FIRSTNAME" VARCHAR2(255), 
+	"LASTNAME" VARCHAR2(255), 
+	"ACTUAL_TERMINATION_DATE" VARCHAR2(255), 
+	"CREATION_DATE" TIMESTAMP (9) WITH TIME ZONE, 
+	"ACTIVE_FLAG" VARCHAR2(255), 
+	"ROLEID" NUMBER, 
+	"ROLECODE" VARCHAR2(255), 
+	"ROLENAME" VARCHAR2(255), 
+	"PRIVILEGE" VARCHAR2(255), 
+	"PRIVILEGE_NAME" VARCHAR2(255), 
+	"UPDATED_BY" VARCHAR2(255), 
+	"LAST_UPDATE_DATE" TIMESTAMP (9) WITH TIME ZONE, 
+	"POD_URL" VARCHAR2(240), 
+	 CONSTRAINT "SLT_TERMINATED_USERS_PK" PRIMARY KEY ("ID")
+  USING INDEX  ENABLE
+   ) ;
+
+  CREATE OR REPLACE EDITIONABLE TRIGGER "SLT_TERMINATED_USERS_T" 
+BEFORE                                        
+INSERT ON slt_terminated_users   
+FOR EACH ROW                                  
+BEGIN                                         
+    IF inserting AND :NEW.id IS NULL THEN     
+        :NEW.id := slt_terminated_users_seq.NEXTVAL; 
+        :NEW.last_update_date := systimestamp;  
+    END IF;                                   
+END;
+/
+ALTER TRIGGER "SLT_TERMINATED_USERS_T" ENABLE;
